@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+{% block title %}
+  Your dashboard
+{% endblock %}
+{% block content %}
+  <section class="dashboard-page">
+    <div class="dash-heading">
+      <div>
+        <div class="eyebrow">
+          A FRESH PAGE, A FRESH START
+        </div>
+        <h1>
+          Welcome back,
+          {{ current_user.name.split()[0] }}<span class="accent-dot">.</span>
+        </h1>
+        <p>
+          Pick something that sparks your curiosity today.
+        </p>
+      </div>
+      <a class="btn btn-primary" href="#explore">
+        Explore quizzes
+        <span>
+          ↘
+        </span>
+      </a>
+    </div>
+    {% set score_ns = namespace(total=0) %}
+    {% for attempt in attempts %}
+      {% set score_ns.total = score_ns.total + ((attempt.score / attempt.quiz.total_marks * 100) if attempt.quiz.total_marks else 0) %}
+    {% endfor %}
+    <div class="metric-grid">
+      <article class="metric-card metric-purple">
+        <span class="metric-icon">
+          ✳
+        </span>
+        <div>
+          <span class="metric-label">
+            YOUR QUIZ ATTEMPTS
+          </span>
+          <strong>
+            {{ attempts|length }}
+          </strong>
+          <small>
+            Every one is progress
+          </small>
+        </div>
+      </article>
+      <article class="metric-card metric-coral">
+        <span class="metric-icon">
+          ↗
+        </span>
+        <div>
+          <span class="metric-label">
+            YOUR AVERAGE SCORE
+          </span>
+          <strong>
+            {% if attempts %}
+              {{ (score_ns.total / attempts|length)|round|int }}
+              %
+            {% else %}
+              —
+            {% endif %}
+          </strong>
+          <small>
+            A little better each time
+          </small>
+        </div>
+      </article>
+      <article class="metric-card metric-sage">
+        <span class="metric-icon">
+          ◇
+        </span>
+        <div>
+          <span class="metric-label">
+            SUBJECTS TO EXPLORE
+          </span>
+          <strong>
+            {{ subjects|length }}
+          </strong>
+          <small>
+            Choose a new direction
+          </small>
+        </div>
+      </article>
+    </div>
+    <div class="dashboard-content">
+      <section class="panel" id="explore">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">
+              FOLLOW YOUR CURIOSITY
+            </div>
+            <h2>
+              Quizzes to explore
+            </h2>
+          </div>
+          <span class="panel-count">
+            {{ quizzes|length }}
+            AVAILABLE
+          </span>
+        </div>
+        <div class="quiz-grid">
+          {% for quiz in quizzes %}
+            <article class="quiz-card">
+              <div class="quiz-card-top">
+                <span class="subject-chip">
+                  {{ quiz.subject.name }}
+                </span>
+                <span class="difficulty difficulty-{{ quiz.difficulty|lower }}">
+                  {{ quiz.difficulty }}
+                </span>
+              </div>
+              <h3>
+                {{ quiz.title }}
+              </h3>
+              <p>
+                Created by
+                {{ quiz.teacher.name }}
+              </p>
+              <div class="quiz-card-meta">
+                <span>
+                  ◷ &nbsp;
+                  {{ quiz.time_limit }}
+                  min
+                </span>
+                <span>
+                  ✳ &nbsp;
+                  {{ quiz.questions|length }}
+                  questions
+                </span>
+              </div>
+              <a class="btn btn-primary btn-small quiz-cta" href="{{ url_for('take_quiz', quiz_id=quiz.id) }}">
+                Start quiz
+                <span>
+                  →
+                </span>
+              </a>
+            </article>
+          {% else %}
+            <div class="empty-state">
+              <span>
+                ✳
+              </span>
+              <strong>
+                Something good is on its way
+              </strong>
+              <p>
+                There are no active quizzes right now. Check back soon to see what's new.
+              </p>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+      <aside class="panel recent-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">
+              YOUR MOMENTUM
+            </div>
+            <h2>
+              Recent results
+            </h2>
+          </div>
+        </div>
+        <div class="result-list">
+          {% for attempt in attempts[:6] %}
+            <a class="result-row" href="{{ url_for('result', attempt_id=attempt.id) }}">
+              <span class="result-bullet">
+                {{ '✓' if attempt.status == 'Pass' else '↗' }}
+              </span>
+              <span class="result-info">
+                <strong>
+                  {{ attempt.quiz.title }}
+                </strong>
+                <small>
+                  {{ attempt.completed_at.strftime('%b %d, %Y') if attempt.completed_at else 'In progress' }}
+                </small>
+              </span>
+              <span class="result-score">
+                {{ attempt.score }}
+                pts
+              </span>
+            </a>
+          {% else %}
+            <div class="recent-empty">
+              <span>
+                ◎
+              </span>
+              <p>
+                Your first result is closer than you think.
+              </p>
+            </div>
+          {% endfor %}
+        </div>
+      </aside>
+    </div>
+  </section>
+{% endblock %}

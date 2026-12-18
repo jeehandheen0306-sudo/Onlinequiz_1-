@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% block title %}
+  Teacher dashboard
+{% endblock %}
+{% block content %}
+  <section class="dashboard-page">
+    <div class="dash-heading">
+      <div>
+        <div class="eyebrow">
+          YOUR CLASSROOM STARTS HERE
+        </div>
+        <h1>
+          Good things happen when you teach<span class="accent-dot">.</span>
+        </h1>
+        <p>
+          Create a quiz, see how learners are doing, and celebrate the progress.
+        </p>
+      </div>
+      <a class="btn btn-primary" href="{{ url_for('create_quiz') }}">
+        ＋ Create a quiz
+      </a>
+    </div>
+    <div class="metric-grid">
+      <article class="metric-card metric-purple">
+        <span class="metric-icon">
+          ✳
+        </span>
+        <div>
+          <span class="metric-label">
+            YOUR QUIZZES
+          </span>
+          <strong>
+            {{ quizzes|length }}
+          </strong>
+          <small>
+            Every quiz starts a spark
+          </small>
+        </div>
+      </article>
+      <article class="metric-card metric-coral">
+        <span class="metric-icon">
+          ♧
+        </span>
+        <div>
+          <span class="metric-label">
+            LEARNERS
+          </span>
+          <strong>
+            {{ students }}
+          </strong>
+          <small>
+            A classroom full of potential
+          </small>
+        </div>
+      </article>
+      <article class="metric-card metric-sage">
+        <span class="metric-icon">
+          ↗
+        </span>
+        <div>
+          <span class="metric-label">
+            COMPLETED ATTEMPTS
+          </span>
+          <strong>
+            {{ quizzes|map(attribute='attempts')|map('length')|sum }}
+          </strong>
+          <small>
+            Knowledge in motion
+          </small>
+        </div>
+      </article>
+    </div>
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">
+            BUILT BY YOU
+          </div>
+          <h2>
+            Your quizzes
+          </h2>
+        </div>
+        <a class="btn btn-outline btn-small" href="{{ url_for('create_quiz') }}">
+          ＋ New quiz
+        </a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>
+                QUIZ
+              </th>
+              <th>
+                SUBJECT
+              </th>
+              <th>
+                QUESTIONS
+              </th>
+              <th>
+                ATTEMPTS
+              </th>
+              <th>
+                STATUS
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for quiz in quizzes %}
+              <tr>
+                <td>
+                  <strong>
+                    {{ quiz.title }}
+                  </strong>
+                  <small class="table-sub">
+                    {{ quiz.difficulty }}
+                    ·
+                    {{ quiz.time_limit }}
+                    min
+                  </small>
+                </td>
+                <td>
+                  {{ quiz.subject.name }}
+                </td>
+                <td>
+                  {{ quiz.questions|length }}
+                </td>
+                <td>
+                  {{ quiz.attempts|length }}
+                </td>
+                <td>
+                  <span class="status-pill">
+                    ●
+                    {{ quiz.status }}
+                  </span>
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="5" class="table-empty">
+                  Your next quiz begins with a question.
+                  <a href="{{ url_for('create_quiz') }}">
+                    Create one →
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+{% endblock %}

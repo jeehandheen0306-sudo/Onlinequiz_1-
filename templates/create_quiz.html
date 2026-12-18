@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block title %}
+  Create a quiz
+{% endblock %}
+{% block content %}
+  <section class="dashboard-page quiz-builder">
+    <a class="back-link" href="{{ url_for('dashboard') }}">
+      ← &nbsp;Back to your dashboard
+    </a>
+    <div class="dash-heading">
+      <div>
+        <div class="eyebrow">
+          MAKE SOMETHING THEY'LL REMEMBER
+        </div>
+        <h1>
+          Start with a good question<span class="accent-dot">.</span>
+        </h1>
+        <p>
+          Build a quiz that's clear, thoughtful, and ready to share.
+        </p>
+      </div>
+      <span class="builder-step">
+        ✳ &nbsp; QUIZ BUILDER
+      </span>
+    </div>
+    <form method="post" id="quiz-form">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">
+              THE BIG PICTURE
+            </div>
+            <h2>
+              Set the scene
+            </h2>
+          </div>
+        </div>
+        <div class="builder-fields">
+          <label>
+            Quiz title
+            <input name="title" placeholder="e.g. A closer look at geometry" required>
+          </label>
+          <label>
+            Subject
+            <select name="subject_id" required>
+              <option value="">
+                Choose a subject
+              </option>
+              {% for subject in subjects %}
+                <option value="{{ subject.id }}">
+                  {{ subject.name }}
+                </option>
+              {% endfor %}
+            </select>
+            {% if not subjects %}
+              <small class="field-hint">
+                Ask an admin to assign a subject to your teacher account.
+              </small>
+            {% endif %}
+          </label>
+          <label>
+            Difficulty
+            <select name="difficulty">
+              <option>
+                Easy
+              </option>
+              <option selected>
+                Medium
+              </option>
+              <option>
+                Hard
+              </option>
+            </select>
+          </label>
+          <label>
+            Time limit
+            <span class="optional">
+              minutes
+            </span>
+            <input type="number" name="time_limit" value="15" min="1" max="180" required>
+          </label>
+        </div>
+      </section>
+      <div class="question-builder-head">
+        <div>
+          <div class="eyebrow">
+            GOOD QUESTIONS MAKE GREAT MOMENTS
+          </div>
+          <h2>
+            Your questions
+            <span class="panel-count" id="question-count">
+              1 QUESTION
+            </span>
+          </h2>
+        </div>
+        <button class="btn btn-outline" type="button" id="add-question">
+          ＋ Add a question
+        </button>
+      </div>
+      <div id="question-list">
+      </div>
+      <div class="builder-footer">
+        <span>
+          ✳ &nbsp;You can always edit a quiz before publishing.
+        </span>
+        <button class="btn btn-primary btn-large" type="submit">
+          Publish quiz
+          <span>
+            →
+          </span>
+        </button>
+      </div>
+    </form>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/quiz-builder.js') }}" defer>
+  </script>
+{% endblock %}

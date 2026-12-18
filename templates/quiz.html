@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block title %}
+  {{ quiz.title }}
+{% endblock %}
+{% block content %}
+  <section class="quiz-taking">
+    <a class="back-link" href="{{ url_for('dashboard') }}">
+      ← &nbsp;Back to your dashboard
+    </a>
+    <header class="taking-header">
+      <span class="subject-chip">
+        {{ quiz.subject.name }}
+      </span>
+      <div class="taking-meta">
+        <span>
+          ◷ &nbsp;
+          <span id="timer" data-minutes="{{ quiz.time_limit }}">
+            {{ '%02d'|format(quiz.time_limit) }}
+            :00
+          </span>
+          left
+        </span>
+        <span>
+          {{ quiz.questions|length }}
+          questions
+        </span>
+      </div>
+    </header>
+    <div class="taking-title">
+      <div class="eyebrow">
+        TAKE YOUR TIME, TRUST WHAT YOU KNOW
+      </div>
+      <h1>
+        {{ quiz.title }}
+      </h1>
+      <p>
+        Choose one answer for each question. Your results will be ready as soon as you finish.
+      </p>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill">
+        </div>
+      </div>
+      <div class="progress-label">
+        <span id="progress-text">
+          0 of
+          {{ quiz.questions|length }}
+          answered
+        </span>
+        <span>
+          {{ quiz.total_marks }}
+          points possible
+        </span>
+      </div>
+    </div>
+    <form method="post" action="{{ url_for('submit_quiz', quiz_id=quiz.id) }}" id="taking-form">
+      {% for question in quiz.questions %}
+        <fieldset class="question-card">
+          <legend>
+            <span class="question-number">
+              {{ '%02d'|format(loop.index) }}
+            </span>
+            <span>
+              {{ question.text }}
+            </span>
+            <small>
+              {{ question.marks }}
+              pt
+              {{ 's' if question.marks != 1 }}
+            </small>
+          </legend>
+          <div class="answer-options">
+            {% for option in question.options %}
+              <label class="answer-option">
+                <input type="radio" name="question_{{ question.id }}" value="{{ option.id }}">
+                <span class="radio-art">
+                </span>
+                <span>
+                  {{ option.text }}
+                </span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+      {% endfor %}
+      <div class="quiz-submit-row">
+        <span>
+          ✳ &nbsp;The best part is what you'll learn along the way.
+        </span>
+        <button class="btn btn-primary btn-large" type="submit">
+          Finish quiz
+          <span>
+            →
+          </span>
+        </button>
+      </div>
+    </form>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/quiz-taking.js') }}" defer>
+  </script>
+{% endblock %}

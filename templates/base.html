@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#201052">
+    <title>
+      {% block title %}
+        QuizMaster
+      {% endblock %}
+      · Online Quiz Master
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">
+          Q
+        </span>
+        <span>quiz<span class="brand-accent">master</span></span>
+      </a>
+      {% if current_user.is_authenticated %}
+        <div class="top-actions">
+          <span class="top-greeting">
+            Hi,
+            {{ current_user.name.split()[0] }}
+          </span>
+          <span class="role-pill">
+            {{ current_user.role }}
+          </span>
+          <form method="post" action="{{ url_for('logout') }}">
+            <button class="btn btn-outline btn-small" type="submit">
+              Sign out
+            </button>
+          </form>
+        </div>
+      {% else %}
+        <nav class="nav-links">
+          <a href="{{ url_for('index') }}#features">
+            Features
+          </a>
+          <a href="{{ url_for('index') }}#subjects">
+            Subjects
+          </a>
+          <a class="btn btn-outline btn-small" href="{{ url_for('login') }}">
+            Sign in
+          </a>
+          <a class="btn btn-primary btn-small" href="{{ url_for('register') }}">
+            Get started
+          </a>
+        </nav>
+      {% endif %}
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    <main>
+      {% block content %}
+      {% endblock %}
+    </main>
+    <footer class="footer">
+      <a class="brand brand-footer" href="{{ url_for('index') }}">
+        <span class="brand-mark">
+          Q
+        </span>
+        <span>quiz<span class="brand-accent">master</span></span>
+      </a>
+      <span>
+        Learn something new, one quiz at a time.
+      </span>
+      <span>
+        © 2026 QuizMaster
+      </span>
+    </footer>
+    <script src="{{ url_for('static', filename='js/password-toggle.js') }}" defer></script>
+    {% block scripts %}
+    {% endblock %}
+  </body>
+</html>

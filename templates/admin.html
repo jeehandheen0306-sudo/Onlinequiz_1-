@@ -1,0 +1,331 @@
+{% extends 'base.html' %}
+{% block title %}
+  Admin overview
+{% endblock %}
+{% block content %}
+  <section class="dashboard-page">
+    <div class="dash-heading">
+      <div>
+        <div class="eyebrow">
+          A CLEAR VIEW OF THE BIG PICTURE
+        </div>
+        <h1>
+          Platform overview<span class="accent-dot">.</span>
+        </h1>
+        <p>
+          Everything on the platform, at a glance.
+        </p>
+      </div>
+      <div class="admin-tag">
+        ✳ &nbsp; ADMIN SPACE
+      </div>
+    </div>
+    <div class="metric-grid">
+      <article class="metric-card metric-purple">
+        <span class="metric-icon">
+          ♧
+        </span>
+        <div>
+          <span class="metric-label">
+            LEARNERS
+          </span>
+          <strong>
+            {{ users|selectattr('role','equalto','student')|list|length }}
+          </strong>
+          <small>
+            Curious minds growing
+          </small>
+        </div>
+      </article>
+      <article class="metric-card metric-coral">
+        <span class="metric-icon">
+          ✦
+        </span>
+        <div>
+          <span class="metric-label">
+            TEACHERS
+          </span>
+          <strong>
+            {{ users|selectattr('role','equalto','teacher')|list|length }}
+          </strong>
+          <small>
+            Guides along the way
+          </small>
+        </div>
+      </article>
+      <article class="metric-card metric-sage">
+        <span class="metric-icon">
+          ✳
+        </span>
+        <div>
+          <span class="metric-label">
+            ACTIVE QUIZZES
+          </span>
+          <strong>
+            {{ quizzes|selectattr('status','equalto','Active')|list|length }}
+          </strong>
+          <small>
+            Ready to explore
+          </small>
+        </div>
+      </article>
+      <article class="metric-card metric-sky">
+        <span class="metric-icon">
+          ↗
+        </span>
+        <div>
+          <span class="metric-label">
+            COMPLETED ATTEMPTS
+          </span>
+          <strong>
+            {{ attempts|length }}
+          </strong>
+          <small>
+            Every answer counts
+          </small>
+        </div>
+      </article>
+    </div>
+    <div class="admin-grid">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">
+              THE LEARNING COMMUNITY
+            </div>
+            <h2>
+              People
+            </h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  PERSON
+                </th>
+                <th>
+                  EMAIL
+                </th>
+                <th>
+                  ROLE
+                </th>
+                <th>
+                  UPDATE ROLE
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for user in users %}
+                <tr>
+                  <td>
+                    <strong>
+                      {{ user.name }}
+                    </strong>
+                  </td>
+                  <td>
+                    {{ user.email }}
+                  </td>
+                  <td>
+                    <span class="role-pill">
+                      {{ user.role }}
+                    </span>
+                  </td>
+                  <td>
+                    <form method="post" action="{{ url_for('change_role', user_id=user.id) }}" class="inline-form">
+                      <select name="role" aria-label="Role for {{ user.name }}">
+                        <option value="student" {{ 'selected' if user.role=='student' }}>
+                          Student
+                        </option>
+                        <option value="teacher" {{ 'selected' if user.role=='teacher' }}>
+                          Teacher
+                        </option>
+                        <option value="admin" {{ 'selected' if user.role=='admin' }}>
+                          Admin
+                        </option>
+                      </select>
+                      <button class="btn btn-outline btn-small" type="submit">
+                        Save
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              {% else %}
+                <tr>
+                  <td colspan="4" class="table-empty">
+                    People will show up here as the community grows.
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <aside class="panel subject-admin">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">
+              PLANT THE SEEDS
+            </div>
+            <h2>
+              Subjects
+            </h2>
+          </div>
+        </div>
+        <form method="post" action="{{ url_for('add_subject') }}" class="form-stack compact-form">
+          <label>
+            Subject name
+            <input name="name" placeholder="e.g. Biology" required>
+          </label>
+          <label>
+            A little description
+            <input name="description" placeholder="What will people discover?">
+          </label>
+          <button class="btn btn-primary" type="submit">
+            ＋ Add a subject
+          </button>
+        </form>
+        <div class="subject-admin-list">
+          {% for subject in subjects %}
+            <div class="subject-admin-row">
+              <span>
+                ✳
+              </span>
+              <strong>
+                {{ subject.name }}
+              </strong>
+              <span>
+                {{ subject.quizzes|length }}
+                quizzes
+              </span>
+            </div>
+          {% else %}
+            <p class="muted">
+              No subjects just yet.
+            </p>
+          {% endfor %}
+        </div>
+        <div class="teacher-assignment-section">
+          <div>
+            <div class="eyebrow">TEACHING ACCESS</div>
+            <h3>Assign a teacher</h3>
+          </div>
+          {% if teachers and subjects %}
+            <form method="post" action="{{ url_for('assign_teacher_subject') }}" class="teacher-assignment-form">
+              <label>
+                Teacher
+                <select name="teacher_id" required>
+                  <option value="">Choose a teacher</option>
+                  {% for teacher in teachers %}
+                    <option value="{{ teacher.id }}">{{ teacher.name }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+              <label>
+                Subject
+                <select name="subject_id" required>
+                  <option value="">Choose a subject</option>
+                  {% for subject in subjects %}
+                    <option value="{{ subject.id }}">{{ subject.name }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+              <button class="btn btn-primary" type="submit">Assign subject</button>
+            </form>
+          {% else %}
+            <p class="empty-assignment">Add at least one teacher and one subject before assigning access.</p>
+          {% endif %}
+          <div class="teacher-assignment-list">
+            {% for teacher in teachers %}
+              {% for subject in teacher.assigned_subjects %}
+                <div class="teacher-assignment-row">
+                  <div class="teacher-assignment-info">
+                    <strong>{{ teacher.name }}</strong>
+                    <span>{{ subject.name }}</span>
+                  </div>
+                  <form method="post" action="{{ url_for('remove_teacher_subject') }}">
+                    <input type="hidden" name="teacher_id" value="{{ teacher.id }}">
+                    <input type="hidden" name="subject_id" value="{{ subject.id }}">
+                    <button class="btn btn-outline btn-small" type="submit">Remove</button>
+                  </form>
+                </div>
+              {% endfor %}
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+    </div>
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">
+            MADE FOR A MOMENT OF DISCOVERY
+          </div>
+          <h2>
+            All quizzes
+          </h2>
+        </div>
+        <span class="panel-count">
+          {{ quizzes|length }}
+          TOTAL
+        </span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>
+                QUIZ
+              </th>
+              <th>
+                SUBJECT
+              </th>
+              <th>
+                TEACHER
+              </th>
+              <th>
+                ATTEMPTS
+              </th>
+              <th>
+                STATUS
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for quiz in quizzes %}
+              <tr>
+                <td>
+                  <strong>
+                    {{ quiz.title }}
+                  </strong>
+                </td>
+                <td>
+                  {{ quiz.subject.name }}
+                </td>
+                <td>
+                  {{ quiz.teacher.name }}
+                </td>
+                <td>
+                  {{ quiz.attempts|length }}
+                </td>
+                <td>
+                  <span class="status-pill">
+                    ●
+                    {{ quiz.status }}
+                  </span>
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="5" class="table-empty">
+                  No quizzes created yet.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+{% endblock %}

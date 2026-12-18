@@ -1,0 +1,265 @@
+{% extends 'base.html' %}
+{% block title %}
+  Learn. Practice. Excel.
+{% endblock %}
+{% block content %}
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">
+        <span class="eyebrow-dot">
+        </span>
+        YOUR NEXT CHALLENGE STARTS HERE
+      </div>
+      <h1>
+        Make every bit of learning
+        <span class="gradient-text">
+          count.
+        </span>
+      </h1>
+      <p class="hero-lede">
+        Build confidence, check your progress and sharpen your skills with quizzes that make learning feel rewarding.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-large" href="{{ url_for('register') }}">
+          Find your first quiz
+          <span>
+            →
+          </span>
+        </a>
+        <a class="btn btn-quiet btn-large" href="{{ url_for('login') }}">
+          I have an account
+        </a>
+      </div>
+      <div class="hero-proof">
+        <div class="avatar-stack">
+          <span>
+            A
+          </span>
+          <span>
+            M
+          </span>
+          <span>
+            S
+          </span>
+          <span>
+            +
+          </span>
+        </div>
+        <span>
+          Curious minds start here
+        </span>
+        <span class="proof-stars">
+          ★★★★★
+        </span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit orbit-one">
+      </div>
+      <div class="orbit orbit-two">
+      </div>
+      <div class="hero-orbit-tag tag-top">
+        <span>
+          ✦
+        </span>
+        Today is a great day to learn
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <span class="mini-logo">
+            Q
+          </span>
+          <span class="live-dot">
+            ● &nbsp; READY WHEN YOU ARE
+          </span>
+        </div>
+        <div class="trophy-wrap">
+          <span class="trophy-rays">
+            ✧
+          </span>
+          <span class="trophy">
+            🏆
+          </span>
+          <span class="trophy-spark spark-one">
+            ✦
+          </span>
+          <span class="trophy-spark spark-two">
+            ✧
+          </span>
+        </div>
+        <div class="hero-card-bottom">
+          <div>
+            <div class="card-kicker">
+              YOUR LEARNING JOURNEY
+            </div>
+            <strong>
+              One question at a time.
+            </strong>
+          </div>
+          <span class="card-arrow">
+            ↗
+          </span>
+        </div>
+      </div>
+      <div class="hero-orbit-tag tag-bottom">
+        <span>
+          ✓
+        </span>
+        Progress you can feel
+      </div>
+      <div class="float-dot float-one">
+      </div>
+      <div class="float-dot float-two">
+      </div>
+    </div>
+    <div class="hero-glow">
+    </div>
+  </section>
+  <section class="trust-strip">
+    <span>
+      MAKE ROOM FOR YOUR NEXT
+    </span>
+    <div class="trust-divider">
+    </div>
+    <span>
+      ✳ &nbsp; little win
+    </span>
+    <span>
+      ✳ &nbsp; big idea
+    </span>
+    <span>
+      ✳ &nbsp; fresh start
+    </span>
+    <span>
+      ✳ &nbsp; aha moment
+    </span>
+  </section>
+  <section class="section" id="features">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">
+          A LITTLE BIT OF EVERYTHING
+        </div>
+        <h2>
+          Good learning has a rhythm.
+        </h2>
+      </div>
+      <p>
+        Find your pace. See what clicks. Keep moving forward.
+      </p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card feature-lilac">
+        <div class="feature-icon">
+          ◎
+        </div>
+        <h3>
+          Learn at your pace
+        </h3>
+        <p>
+          Pick up where curiosity takes you and take every quiz on your schedule.
+        </p>
+        <span class="feature-number">
+          01
+        </span>
+      </article>
+      <article class="feature-card feature-peach">
+        <div class="feature-icon">
+          ↗
+        </div>
+        <h3>
+          See your progress
+        </h3>
+        <p>
+          Your results turn practice into a clear picture of what you've mastered.
+        </p>
+        <span class="feature-number">
+          02
+        </span>
+      </article>
+      <article class="feature-card feature-mint">
+        <div class="feature-icon">
+          ✳
+        </div>
+        <h3>
+          Celebrate the wins
+        </h3>
+        <p>
+          Every answer is a step. Each new skill gives you another reason to smile.
+        </p>
+        <span class="feature-number">
+          03
+        </span>
+      </article>
+    </div>
+  </section>
+  <section class="subject-section" id="subjects">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">
+          A WORLD OF WHAT-IFS
+        </div>
+        <h2>
+          What are you curious about?
+        </h2>
+      </div>
+      <p>
+        Start with a subject, then follow the questions.
+      </p>
+    </div>
+    <div class="subject-grid">
+      {% for subject in subjects %}
+        <div class="subject-card">
+          <span class="subject-icon">
+            {{ ['✣','⌘','◈','✳','⊕'][loop.index0 % 5] }}
+          </span>
+          <div>
+            <strong>
+              {{ subject.name }}
+            </strong>
+            <small>
+              {{ subject.description or 'Room to explore something new' }}
+            </small>
+          </div>
+          <span class="subject-arrow">
+            ↗
+          </span>
+        </div>
+      {% else %}
+        <div class="empty-subject">
+          <div class="empty-icon">
+            ✳
+          </div>
+          <strong>
+            Your next interest is just around the corner
+          </strong>
+          <p>
+            Check back soon. New subjects are on their way.
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="closing-cta">
+    <div>
+      <div class="eyebrow">
+        YOUR NEXT CHAPTER
+      </div>
+      <h2>
+        Ready when you are.
+      </h2>
+      <p>
+        All it takes is one question to get started.
+      </p>
+    </div>
+    <a class="btn btn-white btn-large" href="{{ url_for('register') }}">
+      Create your account
+      <span>
+        →
+      </span>
+    </a>
+    <span class="cta-star">
+      ✳
+    </span>
+  </section>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}
+  Your quiz result
+{% endblock %}
+{% block content %}
+  <section class="result-page">
+    <div class="result-confetti">
+      ✧ &nbsp; ✦ &nbsp; ✳ &nbsp; ✧ &nbsp; ✦ &nbsp; ✧ &nbsp; ✳
+    </div>
+    <div class="eyebrow">
+      YOU SHOWED UP, AND THAT COUNTS
+    </div>
+    <h1>
+      Quiz complete<span class="accent-dot">.</span>
+    </h1>
+    <p class="result-subtitle">
+      {{ attempt.quiz.title }}
+      ·
+      {{ attempt.quiz.subject.name }}
+    </p>
+    <div class="score-card">
+      <div class="score-ring">
+        <div>
+          <strong>
+            {{ ((attempt.score / attempt.quiz.total_marks * 100)|round|int) if attempt.quiz.total_marks else 0 }}
+            <small>
+              %
+            </small>
+          </strong>
+          <span>
+            YOUR SCORE
+          </span>
+        </div>
+      </div>
+      <div class="score-detail">
+        <span class="status-pill">
+          {{ '✓' if attempt.status == 'Pass' else '↗' }}
+          &nbsp;
+          {{ attempt.status }}
+        </span>
+        <h2>
+          {% if attempt.status == 'Pass' %}
+            Look what you can do.
+          {% else %}
+            Every try takes you further.
+          {% endif %}
+        </h2>
+        <p>
+          You earned
+          <strong>
+            {{ attempt.score }}
+          </strong>
+          out of
+          <strong>
+            {{ attempt.quiz.total_marks }}
+          </strong>
+          points.
+        </p>
+        <small>
+          Completed
+          {{ attempt.completed_at.strftime('%B %d, %Y at %H:%M') if attempt.completed_at else '' }}
+        </small>
+      </div>
+    </div>
+    <section class="panel answer-review">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">
+            THE DETAILS
+          </div>
+          <h2>
+            What you answered
+          </h2>
+        </div>
+        <span class="panel-count">
+          {{ attempt.answers|selectattr('is_correct')|list|length }}
+          /
+          {{ attempt.answers|length }}
+          CORRECT
+        </span>
+      </div>
+      {% for answer in attempt.answers|sort(attribute='question.id') %}
+        <div class="review-row {{ 'review-correct' if answer.is_correct else 'review-incorrect' }}">
+          <span class="review-icon">
+            {{ '✓' if answer.is_correct else '↗' }}
+          </span>
+          <div class="review-content">
+            <strong>
+              {{ answer.question.text }}
+            </strong>
+            <span>
+              Your answer:
+              {{ answer.selected_option.text if answer.selected_option else 'No answer selected' }}
+            </span>
+            {% if not answer.is_correct %}
+              <small>
+                Correct answer:
+                {{ (answer.question.options|selectattr('is_correct')|first).text }}
+              </small>
+            {% endif %}
+          </div>
+          <span class="review-points">
+            {{ answer.marks_obtained }}
+            /
+            {{ answer.question.marks }}
+          </span>
+        </div>
+      {% endfor %}
+    </section>
+    <a class="btn btn-primary btn-large result-back" href="{{ url_for('dashboard') }}">
+      Back to your dashboard
+      <span>
+        →
+      </span>
+    </a>
+  </section>
+{% endblock %}
